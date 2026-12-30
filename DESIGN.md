@@ -6,7 +6,7 @@ seededFrom: seed:3931e4df64864945
 
 # DESIGN.md — Spec Board
 
-The visual world for Pruvia Store. Inventory of physical building materials, shown **as the materials
+The visual world for H&D Store. Inventory of physical building materials, shown **as the materials
 themselves** — an architect's spec/sample board, not a generic admin grid. Light by use-scene (daytime
 site and office), with a dark control rail as a recurring element rather than a full dark theme.
 

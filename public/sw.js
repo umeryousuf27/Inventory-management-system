@@ -1,5 +1,5 @@
 // Minimal network-first service worker for PWA installability + offline shell.
-const CACHE = "pruvia-store-v1";
+const CACHE = "hd-store-v1";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

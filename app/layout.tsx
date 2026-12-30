@@ -14,10 +14,10 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pruvia Store — Inventory",
+  title: "H&D Store — Inventory",
   description: "Voice-first inventory tracking for real estate projects.",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "Pruvia Store" },
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "H&D Store" },
   icons: { icon: "/icons/icon.svg", apple: "/icons/icon.svg" },
 };
 

@@ -36,7 +36,7 @@ export function AppShell({
       {/* desktop rail */}
       <aside className="sticky top-0 hidden h-screen flex-col bg-rail px-4 py-6 text-rail-foreground md:flex">
         <Link href="/" className="flex items-baseline gap-1.5 px-2">
-          <span className="text-lg font-bold tracking-tight">Pruvia</span>
+          <span className="text-lg font-bold tracking-tight">H&amp;D</span>
           <span className="text-primary">·</span>
           <span className="text-lg font-bold tracking-tight">Store</span>
         </Link>
@@ -81,7 +81,7 @@ export function AppShell({
         {/* mobile top bar */}
         <header className="flex items-center justify-between border-b border-border bg-rail px-4 py-3 text-rail-foreground md:hidden">
           <div className="flex items-baseline gap-1">
-            <span className="font-bold tracking-tight">Pruvia</span>
+            <span className="font-bold tracking-tight">H&amp;D</span>
             <span className="text-primary">·</span>
             <span className="font-bold tracking-tight">Store</span>
           </div>

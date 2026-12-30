@@ -11,7 +11,7 @@ export function AuthFrame({
       {/* rail panel */}
       <aside className="relative hidden flex-col justify-between bg-rail p-10 text-rail-foreground lg:flex">
         <div className="flex items-baseline gap-1.5">
-          <span className="text-xl font-bold tracking-tight">Pruvia</span>
+          <span className="text-xl font-bold tracking-tight">H&amp;D</span>
           <span className="text-primary">·</span>
           <span className="text-xl font-bold tracking-tight">Store</span>
         </div>
@@ -37,7 +37,7 @@ export function AuthFrame({
       <main className="flex items-center justify-center bg-background px-6 py-12">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-baseline gap-1.5 lg:hidden">
-            <span className="text-xl font-bold tracking-tight">Pruvia</span>
+            <span className="text-xl font-bold tracking-tight">H&amp;D</span>
             <span className="text-primary">·</span>
             <span className="text-xl font-bold tracking-tight">Store</span>
           </div>
