@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Space Grotesk',sans-serif;background:#d7d3cb;color:#1c1b19;display:flex}
+.rail{width:220px;height:900px;background:#201f1c;color:#cfccc3;padding:26px 20px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{font-weight:700;font-size:18px;color:#fff;letter-spacing:-.01em}
+.brand b{color:#d98a2b}
+.brand small{display:block;font-family:'IBM Plex Mono';font-weight:500;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#7c7870;margin-top:8px}
+.nav{margin-top:30px;display:flex;flex-direction:column;gap:3px}
+.nav a{font-family:'IBM Plex Mono';font-size:12.5px;color:#9c988e;padding:9px 11px;text-decoration:none;letter-spacing:.04em}
+.nav a.on{background:#d98a2b;color:#201f1c;font-weight:600}
+.rail .meta{margin-top:auto;font-family:'IBM Plex Mono';font-size:10.5px;line-height:1.7;color:#7c7870;border-top:1px solid #35332e;padding-top:14px}
+.main{flex:1;height:900px;overflow:hidden;padding:26px 32px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.h1 small{font-family:'IBM Plex Mono';display:block;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#6f6b62;margin-top:2px}
+.filters{display:flex;gap:7px}
+.chipf{font-family:'IBM Plex Mono';font-size:11px;padding:7px 12px;border:1.5px solid #201f1c;background:#e7e4dc}
+.chipf.on{background:#201f1c;color:#fff}
+.stats{display:flex;gap:10px;margin-top:20px}
+.s{flex:1;background:#201f1c;color:#fff;padding:14px 16px;position:relative;overflow:hidden}
+.s .k{font-family:'IBM Plex Mono';font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#9c988e}
+.s .v{font-size:32px;font-weight:700;line-height:1.05;margin-top:7px}
+.s.flag .v{color:#e4522e}
+.s .spark{position:absolute;right:12px;bottom:10px;font-family:'IBM Plex Mono';font-size:10px;color:#7c7870}
+/* material chip board = signature */
+.board{margin-top:22px}
+.board .hd{font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#6f6b62;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.chip{background:#efece4;border:1px solid #bdb9ae;padding:0;position:relative}
+.swatch{height:78px;border-bottom:1px solid #bdb9ae;position:relative}
+.swatch .lvl{position:absolute;left:0;right:0;bottom:0;background:rgba(32,31,28,.14)}
+.swatch .pct{position:absolute;right:9px;top:8px;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;background:#201f1c;color:#fff;padding:2px 6px}
+.chip .body{padding:11px 13px}
+.chip .nm{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.chip .sub{font-family:'IBM Plex Mono';font-size:10.5px;color:#6f6b62;margin-top:3px;display:flex;justify-content:space-between}
+.chip.low{border-color:#e4522e}
+.chip.low .tagl{position:absolute;left:9px;top:8px;background:#e4522e;color:#fff;font-family:'IBM Plex Mono';font-size:8.5px;letter-spacing:.14em;padding:2px 6px}
+/* material fills */
+.m-cement{background:repeating-linear-gradient(45deg,#b9b4a8,#b9b4a8 6px,#b0ab9e 6px,#b0ab9e 12px)}
+.m-pipe{background:#3f5a66}
+.m-tile{background:repeating-linear-gradient(0deg,#c98f3f,#c98f3f 9px,#bb7f32 9px,#bb7f32 18px)}
+.m-wire{background:#7a4a2a}
+.m-timber{background:linear-gradient(90deg,#9c7a4e,#8a6a40)}
+.m-paint{background:#2f3f52}
+.m-steel{background:linear-gradient(180deg,#9aa0a3,#7d8488)}
+.m-glass{background:linear-gradient(135deg,#9fb6ba,#c4d2d2)}
+.mic{position:absolute;right:32px;bottom:30px;width:62px;height:62px;border-radius:50%;background:#e4522e;display:grid;place-items:center;box-shadow:0 0 0 4px #201f1c}
+.mic svg{width:27px;height:27px;fill:#fff}
+</style></head>
+<body>
+<nav class="rail">
+  <div class="brand">Pruvia<b>·</b>Store<small>Material Control</small></div>
+  <div class="nav"><a class="on">Dashboard</a><a>Inventory</a><a>Movements</a><a>Projects</a><a>Team</a><a>Settings</a></div>
+  <div class="meta">AL RAHMAN ESTATES<br>214 items / 3 sites<br>synced 14:42</div>
+</nav>
+<main class="main">
+  <div class="top">
+    <div class="h1">Stock Board<small>All categories · live</small></div>
+    <div class="filters"><div class="chipf on">All</div><div class="chipf">Construction</div><div class="chipf">Plumbing</div><div class="chipf">Electrical</div></div>
+  </div>
+  <div class="stats">
+    <div class="s"><div class="k">Total Items</div><div class="v">214</div><div class="spark">▁▂▃▅▆</div></div>
+    <div class="s flag"><div class="k">Low Stock</div><div class="v">6</div><div class="spark">needs reorder</div></div>
+    <div class="s"><div class="k">Moved Today</div><div class="v">41</div><div class="spark">28↑ 13↓</div></div>
+    <div class="s"><div class="k">Crew Active</div><div class="v">9</div><div class="spark">logging now</div></div>
+  </div>
+  <div class="board">
+    <div class="hd">Categories — sample / level on hand</div>
+    <div class="chips">
+      <div class="chip"><div class="swatch m-cement"><div class="lvl" style="height:22%"></div><div class="pct">78%</div></div><div class="body"><div class="nm">Cement</div><div class="sub"><span>Construction</span><span>92 bags</span></div></div></div>
+      <div class="chip low"><div class="swatch m-pipe"><div class="tagl">LOW</div><div class="lvl" style="height:78%"></div><div class="pct">22%</div></div><div class="body"><div class="nm">PVC Pipes</div><div class="sub"><span>Plumbing</span><span>24 pcs</span></div></div></div>
+      <div class="chip"><div class="swatch m-tile"><div class="lvl" style="height:39%"></div><div class="pct">61%</div></div><div class="body"><div class="nm">Floor Tiles</div><div class="sub"><span>Construction</span><span>140 boxes</span></div></div></div>
+      <div class="chip"><div class="swatch m-wire"><div class="lvl" style="height:15%"></div><div class="pct">85%</div></div><div class="body"><div class="nm">Copper Wire</div><div class="sub"><span>Electrical</span><span>310 m</span></div></div></div>
+      <div class="chip low"><div class="swatch m-paint"><div class="tagl">LOW</div><div class="lvl" style="height:81%"></div><div class="pct">19%</div></div><div class="body"><div class="nm">Primer Paint</div><div class="sub"><span>Marketing</span><span>11 L</span></div></div></div>
+      <div class="chip"><div class="swatch m-timber"><div class="lvl" style="height:48%"></div><div class="pct">52%</div></div><div class="body"><div class="nm">Shuttering Ply</div><div class="sub"><span>Construction</span><span>66 sheets</span></div></div></div>
+      <div class="chip"><div class="swatch m-steel"><div class="lvl" style="height:30%"></div><div class="pct">70%</div></div><div class="body"><div class="nm">Rebar 12mm</div><div class="sub"><span>Construction</span><span>1.8 T</span></div></div></div>
+      <div class="chip"><div class="swatch m-glass"><div class="lvl" style="height:55%"></div><div class="pct">45%</div></div><div class="body"><div class="nm">Glazing Units</div><div class="sub"><span>Furniture</span><span>38 sets</span></div></div></div>
+    </div>
+  </div>
+  <div class="mic" title="Voice add"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2z"/></svg></div>
+</main>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:#f6f7f9;color:#0f172a;display:flex}
+.rail{width:230px;height:900px;background:#fff;border-right:1px solid #e5e7eb;padding:24px 18px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{font-size:17px;font-weight:700;display:flex;align-items:center;gap:9px}
+.brand .dot{width:26px;height:26px;border-radius:7px;background:#2563eb}
+.nav{margin-top:28px;display:flex;flex-direction:column;gap:3px}
+.nav a{font-size:13.5px;color:#64748b;padding:10px 12px;border-radius:8px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav a .i{width:16px;height:16px;border-radius:4px;background:#cbd5e1}
+.nav a.on{background:#eff6ff;color:#2563eb;font-weight:600}
+.nav a.on .i{background:#2563eb}
+.main{flex:1;height:900px;overflow:hidden;padding:26px 32px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.h1{font-size:22px;font-weight:700}
+.h1 small{display:block;font-size:13px;font-weight:400;color:#64748b;margin-top:3px}
+.add{background:#2563eb;color:#fff;font-size:13px;font-weight:600;border:none;padding:10px 16px;border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.c{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px}
+.c .k{font-size:12px;color:#64748b;font-weight:500}
+.c .v{font-size:30px;font-weight:700;margin-top:10px}
+.c .d{font-size:12px;margin-top:6px;color:#16a34a}
+.c .d.bad{color:#dc2626}
+.low{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;height:430px}
+.panel{background:#fff;border:1px solid #e5e7eb;border-radius:12px}
+.panel h2{font-size:15px;font-weight:600;padding:16px 20px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between}
+.panel h2 a{font-size:12px;color:#2563eb;font-weight:500}
+.plist{padding:8px 20px}
+.pr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.pr .av{width:34px;height:34px;border-radius:50%;background:#e0e7ff;color:#2563eb;display:grid;place-items:center;font-size:12px;font-weight:700}
+.pr .tx{flex:1;font-size:13.5px}.pr .tx b{font-weight:600}.pr .tx small{display:block;color:#94a3b8;font-size:12px;margin-top:2px}
+.pr .pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pill.in{background:#dcfce7;color:#16a34a}.pill.out{background:#fef9c3;color:#a16207}
+.bars{padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.bp .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bp .t b{font-weight:600}
+.track{height:9px;background:#f1f5f9;border-radius:999px;overflow:hidden}.track i{display:block;height:100%;background:#2563eb;border-radius:999px}.track i.lo{background:#dc2626}
+.mic{position:absolute;right:32px;bottom:30px;width:60px;height:60px;border-radius:50%;background:#2563eb;display:grid;place-items:center;box-shadow:0 10px 25px rgba(37,99,235,.4)}
+.mic svg{width:26px;height:26px;fill:#fff}
+</style></head>
+<body>
+<nav class="rail">
+  <div class="brand"><span class="dot"></span>Pruvia Store</div>
+  <div class="nav"><a class="on"><span class="i"></span>Dashboard</a><a><span class="i"></span>Inventory</a><a><span class="i"></span>Movements</a><a><span class="i"></span>Projects</a><a><span class="i"></span>Team</a><a><span class="i"></span>Settings</a></div>
+</nav>
+<main class="main">
+  <div class="top">
+    <div class="h1">Dashboard<small>Welcome back — here's today's overview</small></div>
+    <button class="add">+ Add Item</button>
+  </div>
+  <div class="stats">
+    <div class="c"><div class="k">Total Items</div><div class="v">214</div><div class="d">+12 this week</div></div>
+    <div class="c"><div class="k">Low Stock</div><div class="v">6</div><div class="d bad">Needs attention</div></div>
+    <div class="c"><div class="k">Moved Today</div><div class="v">41</div><div class="d">28 in · 13 out</div></div>
+    <div class="c"><div class="k">Active Crew</div><div class="v">9</div><div class="d">online now</div></div>
+  </div>
+  <div class="low">
+    <div class="panel">
+      <h2>Recent Activity <a>View all</a></h2>
+      <div class="plist">
+        <div class="pr"><div class="av">RM</div><div class="tx"><b>+50 bags Cement</b><small>Chapal Courtyard 3 · R. Mehmood</small></div><div class="pill in">IN</div></div>
+        <div class="pr"><div class="av">SF</div><div class="tx"><b>−12 PVC Pipes</b><small>Arabian Park View · S. Fatima</small></div><div class="pill out">OUT</div></div>
+        <div class="pr"><div class="av">AK</div><div class="tx"><b>+30 boxes Tiles</b><small>Double A Avenue · A. Khan</small></div><div class="pill in">IN</div></div>
+        <div class="pr"><div class="av">RM</div><div class="tx"><b>−8 sets Fittings</b><small>Chapal Courtyard 3 · R. Mehmood</small></div><div class="pill out">OUT</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Stock by Project <a>Details</a></h2>
+      <div class="bars">
+        <div class="bp"><div class="t"><b>Chapal Courtyard 3</b><span>92 items</span></div><div class="track"><i style="width:78%"></i></div></div>
+        <div class="bp"><div class="t"><b>Arabian Park View</b><span>47 items</span></div><div class="track"><i class="lo" style="width:22%"></i></div></div>
+        <div class="bp"><div class="t"><b>Double A Avenue</b><span>75 items</span></div><div class="track"><i style="width:61%"></i></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="mic" title="Voice add"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2z"/></svg></div>
+</main>
+</body></html>

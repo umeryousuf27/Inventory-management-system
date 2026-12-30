@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:#0e1116;color:#e6e9ee;display:flex}
+.rail{width:214px;height:900px;background:#141922;padding:24px 18px;display:flex;flex-direction:column;flex-shrink:0;border-right:1px solid #222a36}
+.brand{font-family:'JetBrains Mono';font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-size:9px;letter-spacing:.24em;color:#f0a500;margin-top:7px}
+.nav{margin-top:28px;display:flex;flex-direction:column;gap:2px}
+.nav a{font-size:13px;color:#8a93a3;padding:9px 11px;border-radius:4px;text-decoration:none}
+.nav a.on{background:#1d2struct;background:#1d2634;color:#fff;font-weight:600}
+.rail .ft{margin-top:auto;font-family:'JetBrains Mono';font-size:10px;color:#5b6474;line-height:1.7}
+.main{flex:1;height:900px;overflow:hidden;padding:24px 30px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.h1{font-size:22px;font-weight:700}
+.h1 small{display:block;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;color:#6b7policy;color:#6b7486;margin-top:3px;text-transform:uppercase}
+.clock{font-family:'JetBrains Mono';font-size:26px;font-weight:700;color:#f0a500;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.s{background:#141922;border:1px solid #222a36;padding:14px 16px;border-radius:6px}
+.s .k{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#6b7486}
+.s .v{font-family:'JetBrains Mono';font-size:30px;font-weight:700;margin-top:8px}
+.s.alert{border-color:#f0a500}.s.alert .v{color:#f0a500}
+/* gate board = signature */
+.board{margin-top:22px;background:#141922;border:1px solid #222a36;border-radius:8px;overflow:hidden}
+.bhd{display:grid;grid-template-columns:150px 1.4fr 1fr 90px 120px;gap:14px;padding:12px 20px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b7486;border-bottom:1px solid #222a36;background:#0f141b}
+.brow{display:grid;grid-template-columns:150px 1.4fr 1fr 90px 120px;gap:14px;padding:15px 20px;align-items:center;border-bottom:1px solid #1a212c;font-family:'JetBrains Mono';font-size:14px}
+.brow .time{color:#aeb7c6;font-weight:500}
+.brow .item{font-family:'Inter';font-weight:600;font-size:15px;color:#fff}
+.brow .proj{color:#8a93a3;font-size:13px}
+.io{display:inline-block;padding:3px 9px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.08em}
+.io.in{background:#113524;color:#4ec98a}.io.out{background:#3a2410;color:#f0a500}
+.qty{font-weight:700;text-align:right}
+.qty.up{color:#4ec98a}.qty.dn{color:#f0a500}
+.brow.hot{background:#1d1708;border-left:3px solid #f0a500;padding-left:17px}
+.brow.hot .flag{color:#f0a500;font-size:10px;letter-spacing:.12em}
+.mic{position:absolute;right:30px;bottom:28px;width:62px;height:62px;border-radius:50%;background:#f0a500;display:grid;place-items:center;box-shadow:0 0 0 4px #0e1116,0 0 28px rgba(240,165,0,.5)}
+.mic svg{width:27px;height:27px;fill:#0e1116}
+</style></head>
+<body>
+<nav class="rail">
+  <div class="brand">PRUVIA/STORE<small>STOCK CONTROL</small></div>
+  <div class="nav"><a class="on">Dashboard</a><a>Inventory</a><a>Movements</a><a>Projects</a><a>Team</a><a>Settings</a></div>
+  <div class="ft">AL RAHMAN ESTATES<br>3 SITES · 214 ITEMS<br>LIVE · 14:42:08</div>
+</nav>
+<main class="main">
+  <div class="top">
+    <div class="h1">Movements Board<small>Live · reranks on change</small></div>
+    <div class="clock">14:42:08</div>
+  </div>
+  <div class="stats">
+    <div class="s"><div class="k">Total Items</div><div class="v">214</div></div>
+    <div class="s alert"><div class="k">Low Stock</div><div class="v">6</div></div>
+    <div class="s"><div class="k">Moved Today</div><div class="v">41</div></div>
+    <div class="s"><div class="k">Crew Active</div><div class="v">09</div></div>
+  </div>
+  <div class="board">
+    <div class="bhd"><div>Time</div><div>Item</div><div>Project</div><div>Flow</div><div style="text-align:right">Qty</div></div>
+    <div class="brow"><div class="time">14:41</div><div class="item">Cement (bags)</div><div class="proj">Chapal Courtyard 3</div><div><span class="io in">IN</span></div><div class="qty up">+50</div></div>
+    <div class="brow hot"><div class="time">14:38 <span class="flag">▲ LOW</span></div><div class="item">PVC Pipes</div><div class="proj">Arabian Park View</div><div><span class="io out">OUT</span></div><div class="qty dn">−12</div></div>
+    <div class="brow"><div class="time">14:33</div><div class="item">Floor Tiles (boxes)</div><div class="proj">Double A Avenue</div><div><span class="io in">IN</span></div><div class="qty up">+30</div></div>
+    <div class="brow"><div class="time">14:27</div><div class="item">Door Fittings (sets)</div><div class="proj">Chapal Courtyard 3</div><div><span class="io out">OUT</span></div><div class="qty dn">−8</div></div>
+    <div class="brow"><div class="time">14:19</div><div class="item">Copper Wire</div><div class="proj">Double A Avenue</div><div><span class="io in">IN</span></div><div class="qty up">+120</div></div>
+  </div>
+  <div class="mic" title="Voice add"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2z"/></svg></div>
+</main>
+</body></html>
