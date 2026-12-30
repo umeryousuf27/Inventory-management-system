@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#201f1c"/>
+  <!-- material swatch stack -->
+  <rect x="112" y="128" width="288" height="68" rx="8" fill="#b9b4a8"/>
+  <rect x="112" y="128" width="288" height="68" rx="8" fill="url(#hatch)"/>
+  <rect x="112" y="222" width="288" height="68" rx="8" fill="#3f5a66"/>
+  <rect x="112" y="316" width="288" height="68" rx="8" fill="#c98f3f"/>
+  <!-- signal bar -->
+  <rect x="112" y="316" width="96" height="68" rx="8" fill="#d98a2b"/>
+  <defs>
+    <pattern id="hatch" width="16" height="16" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#b9b4a8"/>
+      <rect width="8" height="16" fill="#b0ab9e"/>
+    </pattern>
+  </defs>
+</svg>

@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Spec Board — a concrete sample board: light board ground, dark control rail,
+   one signal-orange action colour. Light by scene: daytime site + office use. */
+@layer base {
+  :root {
+    --background: 40 12% 83%;
+    --foreground: 45 8% 11%;
+
+    --card: 44 24% 95%;
+    --card-foreground: 45 8% 11%;
+
+    --popover: 44 24% 96%;
+    --popover-foreground: 45 8% 11%;
+
+    /* signal orange — appears only where something is actionable */
+    --primary: 30 72% 44%;
+    --primary-foreground: 40 33% 97%;
+
+    --secondary: 40 10% 88%;
+    --secondary-foreground: 45 8% 14%;
+
+    --muted: 40 10% 87%;
+    --muted-foreground: 42 7% 37%;
+
+    --accent: 40 13% 89%;
+    --accent-foreground: 45 8% 14%;
+
+    --destructive: 12 76% 48%;
+    --destructive-foreground: 40 33% 97%;
+
+    --border: 42 10% 72%;
+    --input: 42 10% 66%;
+    --ring: 30 72% 44%;
+
+    /* dark control rail */
+    --rail: 45 8% 12%;
+    --rail-foreground: 44 14% 86%;
+    --rail-muted: 44 6% 55%;
+
+    --radius: 0.3rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: " cv11", "ss01";
+  }
+  /* tabular figures for all data/measurements */
+  .tnum,
+  table,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: hsl(30 72% 44% / 0.28);
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(42 10% 62%);
+    border: 3px solid hsl(40 12% 83%);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(42 10% 52%);
+  }
+}
+
+/* material swatch fill helper */
+.swatch-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: hsl(45 8% 12% / 0.16);
+}

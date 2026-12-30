@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#201f1c"/>
+  <!-- keep art within the maskable safe zone (~80%) -->
+  <g transform="translate(96 96) scale(0.625)">
+    <rect x="112" y="128" width="288" height="68" rx="8" fill="#b9b4a8"/>
+    <rect x="112" y="222" width="288" height="68" rx="8" fill="#3f5a66"/>
+    <rect x="112" y="316" width="288" height="68" rx="8" fill="#c98f3f"/>
+    <rect x="112" y="316" width="96" height="68" rx="8" fill="#d98a2b"/>
+  </g>
+</svg>
