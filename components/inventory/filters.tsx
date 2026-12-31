@@ -3,10 +3,9 @@
 import * as React from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
-import { CATEGORIES } from "@/lib/constants";
+import { PROPERTY_TYPES, UNIT_STATUSES, STATUS_LABEL, TYPE_SWATCH } from "@/lib/constants";
 import type { Project } from "@/lib/types";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export function InventoryFilters({ projects }: { projects: Project[] }) {
@@ -25,38 +24,34 @@ export function InventoryFilters({ projects }: { projects: Project[] }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <form
-        onSubmit={(e) => { e.preventDefault(); setParam("q", q || null); }}
-        className="relative flex-1 min-w-[180px]"
-      >
+      <form onSubmit={(e) => { e.preventDefault(); setParam("q", q || null); }} className="relative min-w-[180px] flex-1">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search items…" className="pl-9" />
+        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search size, unit no., street…" className="pl-9" />
       </form>
 
       <Select value={params.get("project") ?? "all"} onValueChange={(v) => setParam("project", v)}>
-        <SelectTrigger className="w-[160px]"><SelectValue placeholder="Project" /></SelectTrigger>
+        <SelectTrigger className="w-[170px]"><SelectValue placeholder="Project" /></SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All projects</SelectItem>
           {projects.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}
         </SelectContent>
       </Select>
 
-      <Select value={params.get("category") ?? "all"} onValueChange={(v) => setParam("category", v)}>
-        <SelectTrigger className="w-[150px]"><SelectValue placeholder="Category" /></SelectTrigger>
+      <Select value={params.get("type") ?? "all"} onValueChange={(v) => setParam("type", v)}>
+        <SelectTrigger className="w-[140px]"><SelectValue placeholder="Type" /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All categories</SelectItem>
-          {CATEGORIES.map((c) => <SelectItem key={c} value={c} className="capitalize">{c}</SelectItem>)}
+          <SelectItem value="all">All types</SelectItem>
+          {PROPERTY_TYPES.map((t) => <SelectItem key={t} value={t}>{TYPE_SWATCH[t].label}</SelectItem>)}
         </SelectContent>
       </Select>
 
-      <Button
-        type="button"
-        size="sm"
-        variant={params.get("level") === "low" ? "default" : "outline"}
-        onClick={() => setParam("level", params.get("level") === "low" ? null : "low")}
-      >
-        Low stock
-      </Button>
+      <Select value={params.get("status") ?? "all"} onValueChange={(v) => setParam("status", v)}>
+        <SelectTrigger className="w-[140px]"><SelectValue placeholder="Status" /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="all">Any status</SelectItem>
+          {UNIT_STATUSES.map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
+        </SelectContent>
+      </Select>
     </div>
   );
 }

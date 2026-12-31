@@ -1,4 +1,4 @@
-import type { Category, Unit, Role, MovementType } from "./constants";
+import type { PropertyType, UnitStatus, Role, ActivityAction } from "./constants";
 
 export type Organization = {
   id: string;
@@ -27,34 +27,38 @@ export type Project = {
   created_at: string;
 };
 
-export type InventoryItem = {
+export type Unit = {
   id: string;
   org_id: string;
   project_id: string | null;
-  name: string;
-  category: Category;
-  quantity: number;
-  unit: Unit;
-  min_threshold: number;
-  added_by: string | null;
+  type: PropertyType;
+  size: string | null;
+  tower: string | null;
+  floor: string | null;
+  unit_number: string | null;
+  street: string | null;
+  price: number | null;
+  owner_name: string | null;
+  owner_phone: string | null;
+  owner_email: string | null;
+  owner_whatsapp: string | null;
+  status: UnitStatus;
   notes: string | null;
+  added_by: string | null;
   created_at: string;
   updated_at: string;
 };
 
-export type StockMovement = {
+export type UnitWithProject = Unit & { project: Pick<Project, "id" | "name"> | null };
+
+export type ActivityRow = {
   id: string;
   org_id: string;
-  item_id: string;
-  type: MovementType;
-  quantity: number;
+  unit_id: string;
+  action: ActivityAction;
   performed_by: string | null;
-  notes: string | null;
+  note: string | null;
   created_at: string;
-};
-
-export type ItemWithProject = InventoryItem & { project: Pick<Project, "id" | "name"> | null };
-export type MovementRow = StockMovement & {
-  item: Pick<InventoryItem, "id" | "name" | "unit"> | null;
+  unit: Pick<Unit, "id" | "type" | "unit_number" | "size"> | null;
   performer: Pick<AppUser, "id" | "full_name"> | null;
 };

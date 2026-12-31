@@ -36,7 +36,7 @@ export default async function TeamPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <h2 className="truncate font-semibold">{m.full_name}</h2>
-                        {isSelf && <span className="font-mono text-[10px] uppercase text-muted-foreground">you</span>}
+                        {isSelf && <span className="text-[11px] text-muted-foreground">(you)</span>}
                       </div>
                       <Badge variant={m.role === "member" ? "secondary" : "default"} className="mt-1 capitalize">{m.role}</Badge>
                     </div>

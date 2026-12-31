@@ -1,31 +1,22 @@
-import { CATEGORY_SWATCH } from "@/lib/constants";
-import type { Category } from "@/lib/constants";
+import { TYPE_SWATCH } from "@/lib/constants";
+import type { PropertyType } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-/** Material sample swatch — the Spec Board signature. Fill height encodes stock level. */
+/** Property type tile — the signature: a pressed material swatch per type. */
 export function Swatch({
-  category, fill, percent, low, className, height = 76,
+  type, label, className, height = 72,
 }: {
-  category: Category; fill: number; percent?: number; low?: boolean; className?: string; height?: number;
+  type: PropertyType; label?: string; className?: string; height?: number;
 }) {
-  const sw = CATEGORY_SWATCH[category] ?? CATEGORY_SWATCH.other;
-  const emptyPct = Math.round((1 - Math.max(0, Math.min(1, fill))) * 100);
+  const sw = TYPE_SWATCH[type] ?? TYPE_SWATCH.other;
   return (
     <div
-      className={cn("relative overflow-hidden border-b border-border", low && "animate-flash-alert", className)}
+      className={cn("relative overflow-hidden", className)}
       style={{ height, background: sw.css }}
     >
-      <div className="swatch-fill" style={{ height: `${emptyPct}%` }} />
-      {low && (
-        <span className="absolute left-2 top-2 rounded-sm bg-destructive px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-destructive-foreground">
-          Low
-        </span>
-      )}
-      {percent != null && (
-        <span className="absolute right-2 top-2 rounded-sm bg-rail/90 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-rail-foreground">
-          {percent}%
-        </span>
-      )}
+      <span className="absolute left-2 bottom-2 rounded-md bg-rail/75 px-1.5 py-0.5 text-[10px] font-medium text-rail-foreground backdrop-blur-sm">
+        {label ?? sw.label}
+      </span>
     </div>
   );
 }

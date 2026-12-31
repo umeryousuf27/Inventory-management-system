@@ -3,41 +3,39 @@ import assert from "node:assert";
 import { parseVoiceCommand } from "./voice";
 
 let n = 0;
-const check = (label: string, fn: () => void) => { fn(); n++; };
+const check = (_label: string, fn: () => void) => { fn(); n++; };
 
-check("add with unit + project (to)", () => {
-  const r = parseVoiceCommand("Add 5 bags cement to Chapal Courtyard 3");
-  assert.equal(r.action, "in");
-  assert.equal(r.quantity, 5);
-  assert.equal(r.unit, "bags");
-  assert.equal(r.item?.toLowerCase(), "cement");
-  assert.equal(r.project, "Chapal Courtyard 3");
+check("house, sq.yd, project, owner + phone", () => {
+  const r = parseVoiceCommand("Add a 240 square yard home in Metropolis, owner Ali 0300 1234567");
+  assert.equal(r.type, "house");
+  assert.equal(r.size, "240 sq.yd");
+  assert.equal(r.project, "Metropolis");
+  assert.equal(r.owner_name, "Ali");
+  assert.equal(r.owner_phone, "03001234567");
   assert.equal(r.ok, true);
 });
 
-check("remove with project (from)", () => {
-  const r = parseVoiceCommand("Remove 2 pipes from Arabian Park View");
-  assert.equal(r.action, "out");
-  assert.equal(r.quantity, 2);
-  assert.equal(r.item?.toLowerCase(), "pipes");
+check("flat, bed D/D, tower + unit, project", () => {
+  const r = parseVoiceCommand("3 bed DD flat in Arabian Park View tower B unit 502 owner Sana 0321 7654321");
+  assert.equal(r.type, "flat");
+  assert.equal(r.size, "3 Bed D/D");
   assert.equal(r.project, "Arabian Park View");
+  assert.equal(r.tower, "B");
+  assert.equal(r.unit_number, "502");
+  assert.equal(r.owner_name, "Sana");
 });
 
-check("no action, comma project", () => {
-  const r = parseVoiceCommand("10 boxes tiles, Double A Avenue");
-  assert.equal(r.action, null);
-  assert.equal(r.quantity, 10);
-  assert.equal(r.unit, "boxes");
-  assert.equal(r.item?.toLowerCase(), "tiles");
-  assert.equal(r.project, "Double A Avenue");
-  assert.equal(r.ok, true);
+check("marla house", () => {
+  const r = parseVoiceCommand("5 marla house in DHA Phase 6");
+  assert.equal(r.type, "house");
+  assert.equal(r.size, "5 Marla");
+  assert.equal(r.project, "DHA Phase 6");
 });
 
-check("number word + multi-word item", () => {
-  const r = parseVoiceCommand("add five sets door fittings to AA Avenue");
-  assert.equal(r.quantity, 5);
-  assert.equal(r.unit, "sets");
-  assert.equal(r.item?.toLowerCase(), "door fittings");
+check("plot with kanal", () => {
+  const r = parseVoiceCommand("1 kanal plot in Bahria Town");
+  assert.equal(r.type, "plot");
+  assert.equal(r.size, "1 Kanal");
 });
 
 check("unparseable -> not ok", () => {
@@ -45,4 +43,4 @@ check("unparseable -> not ok", () => {
   assert.equal(r.ok, false);
 });
 
-console.log(`voice parser: ${n} checks passed`);
+console.log(`property voice parser: ${n} checks passed`);

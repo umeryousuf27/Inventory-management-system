@@ -4,38 +4,39 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Pencil, Loader2 } from "lucide-react";
-import { CATEGORIES, UNITS, type Category, type Unit } from "@/lib/constants";
-import type { Project, ItemWithProject } from "@/lib/types";
-import { updateItem } from "@/lib/actions";
+import type { Project, UnitWithProject } from "@/lib/types";
+import { updateUnit } from "@/lib/actions";
+import { UnitFields, toUnitInput, type UnitForm } from "@/components/inventory/unit-form";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-export function EditItemDialog({ item, projects }: { item: ItemWithProject; projects: Project[] }) {
+function unitToForm(u: UnitWithProject): UnitForm {
+  return {
+    type: u.type, size: u.size ?? "", project: u.project_id ?? "none",
+    tower: u.tower ?? "", floor: u.floor ?? "", unit_number: u.unit_number ?? "", street: u.street ?? "",
+    price: u.price != null ? String(u.price) : "",
+    owner_name: u.owner_name ?? "", owner_phone: u.owner_phone ?? "",
+    owner_email: u.owner_email ?? "", owner_whatsapp: u.owner_whatsapp ?? "",
+    status: u.status, notes: u.notes ?? "",
+  };
+}
+
+export function EditUnitDialog({ unit, projects }: { unit: UnitWithProject; projects: Project[] }) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
-  const [category, setCategory] = React.useState<Category>(item.category);
-  const [unit, setUnit] = React.useState<Unit>(item.unit);
-  const [project, setProject] = React.useState(item.project_id ?? "none");
+  const [form, setForm] = React.useState<UnitForm>(() => unitToForm(unit));
+  const set = (patch: Partial<UnitForm>) => setForm((f) => ({ ...f, ...patch }));
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
     setSaving(true);
-    const res = await updateItem(item.id, {
-      name: String(form.get("name") || "").trim() || item.name,
-      category, unit,
-      project_id: project === "none" ? null : project,
-      min_threshold: Number(form.get("min_threshold") || 0),
-    });
+    const res = await updateUnit(unit.id, toUnitInput(form));
     setSaving(false);
     if (!res.ok) { toast.error(res.error ?? "Could not save"); return; }
-    toast.success("Item updated");
+    toast.success("Property updated");
     setOpen(false);
     router.refresh();
   }
@@ -45,44 +46,13 @@ export function EditItemDialog({ item, projects }: { item: ItemWithProject; proj
       <DialogTrigger asChild>
         <Button variant="outline" size="sm"><Pencil className="h-4 w-4" /> Edit</Button>
       </DialogTrigger>
-      <DialogContent>
-        <DialogHeader><DialogTitle className="font-mono text-sm uppercase tracking-wider">Edit item</DialogTitle></DialogHeader>
-        <form onSubmit={onSubmit} className="grid gap-4">
-          <div className="grid gap-1.5">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" name="name" defaultValue={item.name} required />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="grid gap-1.5">
-              <Label>Category</Label>
-              <Select value={category} onValueChange={(v) => setCategory(v as Category)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c} className="capitalize">{c}</SelectItem>)}</SelectContent>
-              </Select>
-            </div>
-            <div className="grid gap-1.5">
-              <Label>Unit</Label>
-              <Select value={unit} onValueChange={(v) => setUnit(v as Unit)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>{UNITS.map((u) => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
-              </Select>
-            </div>
-          </div>
-          <div className="grid gap-1.5">
-            <Label>Project</Label>
-            <Select value={project} onValueChange={setProject}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="none">No project</SelectItem>
-                {projects.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="min_threshold">Low-stock at</Label>
-            <Input id="min_threshold" name="min_threshold" type="number" min={0} defaultValue={item.min_threshold} />
-          </div>
-          <DialogFooter>
+      <DialogContent className="max-h-[88vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Edit property</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={onSubmit}>
+          <UnitFields value={form} set={set} projects={projects} />
+          <DialogFooter className="mt-4">
             <Button type="submit" disabled={saving}>{saving && <Loader2 className="animate-spin" />} Save</Button>
           </DialogFooter>
         </form>

@@ -36,15 +36,10 @@ const config: Config = {
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
         "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
-        "flash-alert": {
-          "0%,100%": { backgroundColor: "hsl(12 76% 48% / 0.14)" },
-          "50%": { backgroundColor: "hsl(12 76% 48% / 0.28)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "flash-alert": "flash-alert 2.4s ease-in-out infinite",
       },
     },
   },

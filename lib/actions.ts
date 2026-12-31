@@ -2,72 +2,78 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import type { Category, Unit, MovementType, Role } from "@/lib/constants";
+import type { PropertyType, UnitStatus, Role, ActivityAction } from "@/lib/constants";
+import { isDemo, DEMO_NOTICE } from "@/lib/demo";
 
 type Result = { ok: boolean; error?: string };
 
-export async function addItem(input: {
-  name: string; category: Category; unit: Unit; project_id: string | null;
-  quantity: number; min_threshold: number; notes?: string | null;
-}): Promise<Result & { id?: string }> {
-  const supabase = await createClient();
+export type UnitInput = {
+  project_id: string | null;
+  type: PropertyType;
+  size: string | null;
+  tower: string | null;
+  floor: string | null;
+  unit_number: string | null;
+  street: string | null;
+  price: number | null;
+  owner_name: string | null;
+  owner_phone: string | null;
+  owner_email: string | null;
+  owner_whatsapp: string | null;
+  status: UnitStatus;
+  notes: string | null;
+};
+
+async function orgFor(supabase: Awaited<ReturnType<typeof createClient>>) {
   const { data: { user } } = await supabase.auth.getUser();
   const { data: me } = await supabase.from("users").select("org_id").eq("id", user?.id ?? "").single();
-  if (!me) return { ok: false, error: "Not signed in" };
+  return { userId: user?.id, orgId: me?.org_id as string | undefined };
+}
+
+export async function addUnit(input: UnitInput): Promise<Result & { id?: string }> {
+  if (isDemo) return { ok: false, error: DEMO_NOTICE };
+  const supabase = await createClient();
+  const { userId, orgId } = await orgFor(supabase);
+  if (!orgId) return { ok: false, error: "Not signed in" };
 
   const { data, error } = await supabase
-    .from("inventory_items")
-    .insert({
-      org_id: me.org_id,
-      name: input.name,
-      category: input.category,
-      unit: input.unit,
-      project_id: input.project_id,
-      quantity: input.quantity,
-      min_threshold: input.min_threshold,
-      notes: input.notes ?? null,
-      added_by: user?.id,
-    })
+    .from("units")
+    .insert({ ...input, org_id: orgId, added_by: userId })
     .select("id")
     .single();
   if (error) return { ok: false, error: error.message };
 
-  // seed the opening balance as an "in" movement for an auditable history
-  if (input.quantity > 0) {
-    await supabase.from("stock_movements").insert({
-      org_id: me.org_id, item_id: data.id, type: "in" as MovementType,
-      quantity: input.quantity, performed_by: user?.id, notes: "Opening stock",
-    });
-  }
+  await supabase.from("unit_activity").insert({
+    org_id: orgId, unit_id: data.id, action: "listed" as ActivityAction, performed_by: userId, note: "Listed",
+  });
   revalidatePath("/inventory");
   revalidatePath("/");
   return { ok: true, id: data.id };
 }
 
-export async function updateItem(id: string, patch: {
-  name?: string; category?: Category; unit?: Unit; project_id?: string | null;
-  min_threshold?: number; notes?: string | null;
-}): Promise<Result> {
+export async function updateUnit(id: string, patch: Partial<UnitInput>): Promise<Result> {
+  if (isDemo) return { ok: false, error: DEMO_NOTICE };
   const supabase = await createClient();
-  const { error } = await supabase.from("inventory_items").update(patch).eq("id", id);
+  const { error } = await supabase.from("units").update(patch).eq("id", id);
   if (error) return { ok: false, error: error.message };
   revalidatePath(`/inventory/${id}`);
   revalidatePath("/inventory");
   return { ok: true };
 }
 
-export async function recordMovement(input: {
-  item_id: string; type: MovementType; quantity: number; notes?: string | null;
-}): Promise<Result> {
+export async function setUnitStatus(id: string, status: UnitStatus, note?: string | null): Promise<Result> {
+  if (isDemo) return { ok: false, error: DEMO_NOTICE };
   const supabase = await createClient();
-  const { error } = await supabase.rpc("record_movement", {
-    p_item_id: input.item_id,
-    p_type: input.type,
-    p_quantity: input.quantity,
-    p_notes: input.notes ?? null,
-  });
+  const { userId, orgId } = await orgFor(supabase);
+  if (!orgId) return { ok: false, error: "Not signed in" };
+
+  const { error } = await supabase.from("units").update({ status }).eq("id", id);
   if (error) return { ok: false, error: error.message };
-  revalidatePath(`/inventory/${input.item_id}`);
+  // activity action mirrors the new status (available/reserved/sold)
+  await supabase.from("unit_activity").insert({
+    org_id: orgId, unit_id: id, action: status as ActivityAction, performed_by: userId, note: note ?? null,
+  });
+  revalidatePath(`/inventory/${id}`);
   revalidatePath("/inventory");
   revalidatePath("/movements");
   revalidatePath("/");
@@ -75,19 +81,18 @@ export async function recordMovement(input: {
 }
 
 export async function createProject(input: { name: string; location?: string | null }): Promise<Result> {
+  if (isDemo) return { ok: false, error: DEMO_NOTICE };
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: me } = await supabase.from("users").select("org_id").eq("id", user?.id ?? "").single();
-  if (!me) return { ok: false, error: "Not signed in" };
-  const { error } = await supabase.from("projects").insert({
-    org_id: me.org_id, name: input.name, location: input.location ?? null,
-  });
+  const { orgId } = await orgFor(supabase);
+  if (!orgId) return { ok: false, error: "Not signed in" };
+  const { error } = await supabase.from("projects").insert({ org_id: orgId, name: input.name, location: input.location ?? null });
   if (error) return { ok: false, error: error.message };
   revalidatePath("/projects");
   return { ok: true };
 }
 
 export async function updateProject(id: string, patch: { name?: string; location?: string | null; status?: string }): Promise<Result> {
+  if (isDemo) return { ok: false, error: DEMO_NOTICE };
   const supabase = await createClient();
   const { error } = await supabase.from("projects").update(patch).eq("id", id);
   if (error) return { ok: false, error: error.message };
@@ -96,6 +101,7 @@ export async function updateProject(id: string, patch: { name?: string; location
 }
 
 export async function updateMember(id: string, patch: { role?: Role; is_active?: boolean }): Promise<Result> {
+  if (isDemo) return { ok: false, error: DEMO_NOTICE };
   const supabase = await createClient();
   const { error } = await supabase.from("users").update(patch).eq("id", id);
   if (error) return { ok: false, error: error.message };
@@ -104,11 +110,11 @@ export async function updateMember(id: string, patch: { role?: Role; is_active?:
 }
 
 export async function updateOrg(patch: { name?: string }): Promise<Result> {
+  if (isDemo) return { ok: false, error: DEMO_NOTICE };
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: me } = await supabase.from("users").select("org_id").eq("id", user?.id ?? "").single();
-  if (!me) return { ok: false, error: "Not signed in" };
-  const { error } = await supabase.from("organizations").update(patch).eq("id", me.org_id);
+  const { orgId } = await orgFor(supabase);
+  if (!orgId) return { ok: false, error: "Not signed in" };
+  const { error } = await supabase.from("organizations").update(patch).eq("id", orgId);
   if (error) return { ok: false, error: error.message };
   revalidatePath("/settings");
   return { ok: true };

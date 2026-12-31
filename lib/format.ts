@@ -1,20 +1,22 @@
-import type { InventoryItem } from "./types";
+import type { Unit } from "./types";
 
-export function fmtQty(n: number): string {
-  // whole numbers plain, fractions to 2dp
-  return Number.isInteger(n) ? n.toLocaleString() : n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+/** Short price label, e.g. 12,500,000 -> "1.25 Cr", 4,500,000 -> "45 Lac". Falls back to grouped number. */
+export function fmtPrice(n: number | null): string {
+  if (n == null) return "—";
+  if (n >= 10000000) return `${(n / 10000000).toLocaleString(undefined, { maximumFractionDigits: 2 })} Cr`;
+  if (n >= 100000) return `${(n / 100000).toLocaleString(undefined, { maximumFractionDigits: 2 })} Lac`;
+  return n.toLocaleString();
 }
 
-export function stockLevel(item: Pick<InventoryItem, "quantity" | "min_threshold">): "low" | "ok" | "empty" {
-  if (item.quantity <= 0) return "empty";
-  if (item.min_threshold > 0 && item.quantity < item.min_threshold) return "low";
-  return "ok";
-}
-
-/** Fill fraction 0..1 for a swatch, relative to 2x the threshold (or qty if no threshold). */
-export function fillFraction(item: Pick<InventoryItem, "quantity" | "min_threshold">): number {
-  const ceiling = item.min_threshold > 0 ? item.min_threshold * 2 : Math.max(item.quantity, 1);
-  return Math.max(0, Math.min(1, item.quantity / ceiling));
+/** One-line location from the parts a unit has. */
+export function unitLocation(u: Pick<Unit, "tower" | "floor" | "unit_number" | "street">): string {
+  const parts = [
+    u.tower && `Tower ${u.tower}`,
+    u.floor && `Floor ${u.floor}`,
+    u.unit_number && `Unit ${u.unit_number}`,
+    u.street,
+  ].filter(Boolean);
+  return parts.length ? parts.join(" · ") : "—";
 }
 
 export function relTime(iso: string): string {

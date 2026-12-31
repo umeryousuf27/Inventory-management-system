@@ -46,7 +46,7 @@ export function ProjectDialog({ project }: { project?: Project }) {
           : <Button size="sm"><Plus className="h-4 w-4" /> New project</Button>}
       </DialogTrigger>
       <DialogContent>
-        <DialogHeader><DialogTitle className="font-mono text-sm uppercase tracking-wider">{editing ? "Edit project" : "New project"}</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle>{editing ? "Edit project" : "New project"}</DialogTitle></DialogHeader>
         <form onSubmit={onSubmit} className="grid gap-4">
           <div className="grid gap-1.5">
             <Label htmlFor="name">Name</Label>
