@@ -30,9 +30,9 @@ timber, steel, glazing, etc. — used by the `Swatch` component.
 - Section labels and stat keys: mono, uppercase, wide tracking, muted.
 
 ## Signature move
-The **material swatch** (`components/swatch.tsx`): each item/category drawn as its real-material sample,
-with **fill height = stock level** and a mono percentage; low items carry a `LOW` flag and a slow alert
-pulse. This is the dashboard's lead and the item-detail hero.
+The **property swatch** (`components/swatch.tsx`): each unit drawn as a pressed material tile coloured by
+property type (flat/house/plot/shop/office), with a mono type label; paired with a `StatusBadge`
+(Available / Reserved / Sold). This is the dashboard's lead and the unit-detail hero.
 
 ## Raises carried from the decision round
 - Fixed-scale comparison baseline (botanical folio) → stock-by-project bars share one scale.

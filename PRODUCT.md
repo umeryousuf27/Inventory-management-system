@@ -1,39 +1,40 @@
-# PRODUCT.md — Inventory Management System
+# PRODUCT.md — Real-Estate Inventory
 
 > Product truth only. Visual decisions live in DESIGN.md / surface briefs.
 
 ## What it is
-A standalone, multi-tenant web app for a real estate agency to track physical inventory (construction, electrical, plumbing, office, marketing, furniture) across its real estate projects. Separate from the agency's CRM.
+A standalone, multi-tenant web app for a real estate agency to manage its **property inventory**: the
+available units (flats, houses, plots, shops) it holds across projects/societies/schemes. The headline
+question is "how many projects and how many units are available right now." Separate from the agency's CRM.
 
 ## Unique mechanism
-Stock is added and removed by **speaking** — a field worker taps a floating mic and says "Add 5 bags cement to Chapal Courtyard 3"; the app parses action, quantity, unit, item, and project, then shows a confirmation card before committing. Every movement is logged with who/what/when.
+New listings can be added by **voice** — "Add a 240 sq.yd house in Metropolis, owner Ali 0300…" — parsed
+into type, size, project, location and owner, shown as a confirmation form before saving. Manual forms too.
 
 ## Audience & scene
-- **Field staff / members** — on site, on a phone, hands often dirty or full; voice-first, glances not reads. Need to log a movement in seconds and see low-stock at a glance.
-- **Managers / owners** — in the office, on desktop; need the full movement ledger, low-stock alerts, per-project rollups, team roster, and settings.
+- **Agents / members** — on phone and desktop; add listings, browse available units, update status.
+- **Managers / owners** — full access including owner contact details and team management.
 
-## Roles
-- `owner` — creates the org, full access incl. all contact details.
-- `manager` — full access incl. all contact details.
-- `member` — sees all inventory, movements, and teammates' names, but NOT other members' contact details (phone/email/WhatsApp); sees only their own.
+## Core entities
+- **Projects** = societies / schemes / developments (Metropolis, DHA Phase 6, Scheme 33, Capital Society).
+- **Units** = individual properties in a project: type, size/category (sq.yd, Marla, Bed D/D), tower, floor,
+  unit number, street/block, price/demand, owner (name/phone/email/WhatsApp), status, notes.
+- **Activity** = log of listing and status changes (who, when).
 
-## Core jobs
-1. Log a stock movement fast (voice primary, manual fallback).
-2. Know what's running low, per project.
-3. Audit who moved what, when (filterable, CSV export).
-4. Manage projects, team, and org settings.
+## Roles & privacy
+- `owner` / `manager` — full access incl. each unit's owner contact.
+- `member` — sees units and all details EXCEPT owner contact (name/phone/email/WhatsApp), and teammates'
+  contact details. Enforced server-side via `units_view` and `team_members` views.
+
+## Statuses
+Available → Reserved → Sold.
 
 ## Key screens
-Dashboard (totals, low-stock alerts, recent activity, items-by-project) · Inventory list (filter/search + voice add) · Item detail (level + movement history) · Stock movement log (filters + CSV) · Projects · Team (contacts gated by role) · Settings · Login/Signup (creates org + owner).
+Dashboard (projects, available/reserved/sold, recent) · Inventory (filter/search + add + voice) ·
+Unit detail (owner contact + status control + activity) · Activity log (+ CSV) · Projects · Team · Settings ·
+Login/Signup (creates org + owner).
 
-## Constraints / truth
-- Categories: construction, electrical, plumbing, office, marketing, furniture, other.
-- Units: bags, pieces, boxes, kg, sqft, meters, liters, sets.
-- Multi-tenant, org-scoped (Supabase RLS on `org_id`).
-- Mobile-first, PWA-installable, bottom nav on mobile.
-- Privacy rule (contact gating) is a hard requirement, enforced server-side.
-
-## Assumptions (labeled; from the explicit brief, unconfirmed)
-- Example projects: Chapal Courtyard 3, Arabian Park View, Double A Avenue (from brief's voice examples).
-- English-language voice commands (Web Speech API default).
-- No existing brand/theme — user will apply a custom theme later; this build picks a trustworthy, utilitarian default world.
+## Constraints
+- Property types: flat, house, plot, shop, office, other.
+- Sizes are free text (suggestions provided): Marla/Kanal, sq.yd, sq.ft, Bed D/D.
+- Multi-tenant, org-scoped (Supabase RLS on `org_id`). Mobile-first, PWA-installable.
